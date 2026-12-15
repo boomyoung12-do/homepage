@@ -2,7 +2,7 @@
 
 ## 확인 필요 (Y♥ANA)
 - [ ] 이미지 없는 신규 제품 174개: 이미지 받으면 `seed-add2`로 추가 (`data/신규상품_이미지없음_보류목록.xlsx`)
-- [ ] 새 브랜드 14개 영문 표기 확인: Jayeon Bapsang, Chef's Jayeon Bapsang, Seioang, Riyoka, Hansamin, Maeil Hanwoo, Arias, Linda, Senagae, Poopbag, Mamyu, CAT'S MEAL, Wellzen
+- [ ] 새 브랜드 영문 표기 확인 (세이오앙=Say Oang 확정 2026-12-15): Jayeon Bapsang, Chef's Jayeon Bapsang, Say Oang, Riyoka, Hansamin, Maeil Hanwoo, Arias, Linda, Senagae, Poopbag, Mamyu, CAT'S MEAL, Wellzen
 - [ ] 새 브랜드를 자체 브랜드로 옮길지, 수입·기타 브랜드로 둘지 (현재 수입·기타)
 - [ ] 새 브랜드 로고·소개 문구 (현재 비어 있음)
 - [ ] 판매링크 없는 신규 제품 152개 링크
