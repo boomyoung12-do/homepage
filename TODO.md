@@ -5,7 +5,8 @@
 - [ ] 새 브랜드 14개 영문 표기 확인: Jayeon Bapsang, Chef's Jayeon Bapsang, Seioang, Riyoka, Hansamin, Maeil Hanwoo, Arias, Linda, Senagae, Poopbag, Mamyu, CAT'S MEAL, Wellzen
 - [ ] 새 브랜드를 자체 브랜드로 옮길지, 수입·기타 브랜드로 둘지 (현재 수입·기타)
 - [ ] 새 브랜드 로고·소개 문구 (현재 비어 있음)
-- [ ] 판매링크 없는 신규 제품 152개 B2B 링크
+- [ ] 판매링크 없는 신규 제품 152개 링크
+- [ ] 네이버 스토어 링크 171개를 "바로 구매"에 넣은 것이 맞는지 확인 (B2B 버튼으로 원하면 되돌림)
 - [ ] "바로 구매" 링크 (스토어 판매 시작 시)
 
 ## 보류
