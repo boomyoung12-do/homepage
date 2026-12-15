@@ -42,6 +42,8 @@ export async function onRequest(context) {
     await ensureSchema(env);
     return context.next();
   }
+  // 프로젝트 문서(*.md, .env.example)는 사이트에 공개하지 않는다
+  if (/\.md$|^\/\.env/i.test(url.pathname)) return notFound(context);
   if (request.method !== "GET" && request.method !== "HEAD") return context.next();
 
   // www 와 옛 pages.dev 주소는 대표 주소(boomyoung.com)로 영구 이동 — 검색 점수가 갈라지지 않게 한다

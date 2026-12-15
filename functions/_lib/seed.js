@@ -7,8 +7,15 @@
 // - seedVersion 이 없으면(처음): 제품·카테고리·브랜드 전부 합친다.
 // - seedVersion 이 예전 값이면: 이미 저장된 문서이므로 어드민에서 지운 제품을 되살리지 않고,
 //   아직 손대지 않은 값(프리런 브랜드 복원, 빈 영문명, 빈 상세 이미지)만 보정한다.
+// - 추가 묶음(content/seed-add*.json): 문서의 seedBatches 에 없는 묶음만 한 번 합친다.
+//   어드민이 저장하면 seedBatches 도 같이 저장되어, 그 뒤 어드민에서 지운 제품은 되살아나지 않는다.
 
 import seed from "../../content/seed-xl.json";
+import add1 from "../../content/seed-add1.json";
+
+const BATCHES = [add1];
+const pendingBatches = (doc) => BATCHES.filter((b) => !(doc.seedBatches || []).includes(b.id));
+const addMissing = (list, items, key = "id") => [...list, ...items.filter((x) => !list.some((y) => y[key] === x[key]))];
 
 const seedByCode = new Map(seed.products.map((p) => [p.code, p]));
 
@@ -39,9 +46,11 @@ function fillEn(q) {
 const fillEmpty = (q) => fillEn(fillKo(q));
 
 export function applySeed(key, doc) {
-  if (!doc || typeof doc !== "object" || doc.seedVersion === seed.version) return doc;
+  if (!doc || typeof doc !== "object") return doc;
+  const batches = pendingBatches(doc);
+  if (doc.seedVersion === seed.version && !batches.length) return doc;
   const fresh = !doc.seedVersion;
-  const out = { ...doc, seedVersion: seed.version };
+  const out = { ...doc, seedVersion: seed.version, seedBatches: BATCHES.map((b) => b.id) };
 
   if (key === "catalog-content") {
     const products = (doc.products || []).map((p) => {
@@ -84,6 +93,12 @@ export function applySeed(key, doc) {
     if (!fresh && products.some((p) => p.brandId === "freerun") && !(out.brands || doc.brands || []).some((b) => b.id === "freerun")) {
       out.brands = [...(out.brands || doc.brands || []), ...seed.brandChips.filter((b) => b.id === "freerun")];
     }
+    for (const b of batches) {
+      const codes = new Set(out.products.map((p) => String(p.code).trim()));
+      out.products = [...out.products, ...b.products.filter((p) => !codes.has(p.code))];
+      out.categories = addMissing(out.categories || doc.categories || [], b.categories);
+      out.brands = addMissing(out.brands || doc.brands || [], b.brandChips);
+    }
   }
 
   if (key === "brands-content") {
@@ -94,6 +109,8 @@ export function applySeed(key, doc) {
     }
     if (!fresh && !imported.some((b) => b.id === "freerun")) imported.push(...seed.importedBrands.filter((b) => b.id === "freerun"));
     // 슬로건이 이미 영어인 브랜드는 영문 칸이 비어 있어도 그대로 쓴다
+    const known = new Set([...(doc.brands || []), ...imported].map((b) => b.id));
+    for (const b of batches) b.importedBrands.forEach((x) => known.has(x.id) || imported.push(x));
     out.importedBrands = imported.map((b) => (b.tagline && !b.taglineEn && !/[가-힣]/.test(b.tagline) ? { ...b, taglineEn: b.tagline } : b));
   }
   return out;
