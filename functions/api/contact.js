@@ -36,9 +36,10 @@ export async function onRequestPost({ request, env }) {
     'INSERT INTO contacts (id, company, name, phone, email, message, submitted_at, read) VALUES (?, ?, ?, ?, ?, ?, ?, 0)'
   ).bind(crypto.randomUUID(), company, name, phone, email, message, new Date().toISOString()).run();
 
-  // Keep the table from growing unbounded — drop anything past the newest MAX_STORED.
+  // Keep the table from growing unbounded — drop read ones past the newest MAX_STORED.
+  // Unread inquiries are never dropped, so a spam burst can't push out real ones before the admin sees them.
   await env.DB.prepare(
-    `DELETE FROM contacts WHERE id NOT IN (SELECT id FROM contacts ORDER BY submitted_at DESC LIMIT ?)`
+    `DELETE FROM contacts WHERE read = 1 AND id NOT IN (SELECT id FROM contacts ORDER BY submitted_at DESC LIMIT ?)`
   ).bind(MAX_STORED).run();
 
   return Response.json({ ok: true });

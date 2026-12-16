@@ -324,7 +324,7 @@ function render(content, newLang) {
 
 (async function init() {
   setupHeaderScroll();
-  const content = await loadContent("/api/catalog-content", "content/catalog.json");
+  const content = await loadContent("/api/catalog-content");
   setupLangToggle((newLang) => render(content, newLang));
 
   const modal = document.getElementById("product-modal");

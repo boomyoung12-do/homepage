@@ -158,7 +158,7 @@ function render(content, lang) {
 
 (async function init() {
   setupHeaderScroll();
-  const content = await loadContent("/api/brands-content", "content/brands.json");
+  const content = await loadContent("/api/brands-content");
 
   document.getElementById("brand-filter").addEventListener("click", (e) => {
     const btn = e.target.closest(".brand-filter-btn");
@@ -176,7 +176,7 @@ function render(content, lang) {
 
   // 카드에 표시할 브랜드별 제품 수는 카탈로그 문서에서 따로 세어 채운다.
   try {
-    const catalog = await loadContent("/api/catalog-content", "content/catalog.json");
+    const catalog = await loadContent("/api/catalog-content");
     (catalog.products || []).forEach((p) => {
       productCounts[p.brandId] = (productCounts[p.brandId] || 0) + 1;
     });

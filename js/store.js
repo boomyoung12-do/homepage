@@ -769,10 +769,10 @@ function render(newLang) {
 
 (async function init() {
   setupHeaderScroll();
-  content = await loadContent("/api/catalog-content", "content/catalog.json");
+  content = await loadContent("/api/catalog-content");
   // 브랜드 로고는 브랜드 문서에서 가져온다 (없어도 이름으로 표시)
   try {
-    const brands = await loadContent("/api/brands-content", "content/brands.json");
+    const brands = await loadContent("/api/brands-content");
     (brands.brands || []).forEach((b) => { brandLogos[b.id] = b.logo; brandScale[b.id] = b.logoScale; brandType[b.id] = "own"; });
     (brands.importedBrands || []).forEach((b) => { brandLogos[b.id] = b.logo; brandScale[b.id] = b.logoScale; brandType[b.id] = "imported"; });
   } catch {}

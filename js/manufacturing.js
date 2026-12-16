@@ -209,6 +209,6 @@ function render(content, newLang) {
   setupHeaderScroll();
   setupLightbox();
   keepBackgroundVideosPlaying();
-  const content = await loadContent("/api/manufacturing-content", "content/manufacturing.json");
+  const content = await loadContent("/api/manufacturing-content");
   setupLangToggle((newLang) => render(content, newLang));
 })();

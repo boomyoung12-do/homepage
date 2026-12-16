@@ -90,7 +90,7 @@ function render(content, newLang) {
 
 (async function init() {
   setupHeaderScroll();
-  const content = await loadContent("/api/network-content", "content/network.json");
+  const content = await loadContent("/api/network-content");
   setupLangToggle((newLang) => render(content, newLang));
   setupExportStory();
 })();

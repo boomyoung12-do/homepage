@@ -30,6 +30,18 @@ async function ensureSchema(env) {
       submitted_at TEXT,
       read INTEGER DEFAULT 0
     )`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS admin_auth (
+      id TEXT PRIMARY KEY,
+      salt TEXT NOT NULL,
+      hash TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS admin_audit_log (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      created_at TEXT NOT NULL,
+      ip TEXT,
+      action TEXT NOT NULL
+    )`),
   ]);
   schemaReady = true;
 }
@@ -42,8 +54,9 @@ export async function onRequest(context) {
     await ensureSchema(env);
     return context.next();
   }
-  // 프로젝트 문서(*.md, .env.example)는 사이트에 공개하지 않는다
-  if (/\.md$|^\/\.env/i.test(url.pathname)) return notFound(context);
+  // 프로젝트 문서(*.md)·점(.)으로 시작하는 파일·배포 설정은 사이트에 공개하지 않는다
+  // (GitHub 자동 배포에서는 .assetsignore 가 적용되지 않는다. 막을 주소는 _routes.json include 에도 넣는다)
+  if (/\.md$|^\/\.|^\/wrangler\.toml$/i.test(url.pathname)) return notFound(context);
   if (request.method !== "GET" && request.method !== "HEAD") return context.next();
 
   // www 와 옛 pages.dev 주소는 대표 주소(boomyoung.com)로 영구 이동 — 검색 점수가 갈라지지 않게 한다

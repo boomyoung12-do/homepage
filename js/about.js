@@ -143,6 +143,6 @@ function render(content, newLang) {
 
 (async function init() {
   setupHeaderScroll();
-  const content = await loadContent("/api/about-content", "content/about.json");
+  const content = await loadContent("/api/about-content");
   setupLangToggle((newLang) => render(content, newLang));
 })();

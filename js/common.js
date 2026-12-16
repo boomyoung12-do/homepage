@@ -76,7 +76,7 @@ async function setupBrandMegaMenu() {
 
   let content;
   try {
-    content = await loadContent("/api/brands-content", "content/brands.json");
+    content = await loadContent("/api/brands-content");
   } catch {
     return;
   }
@@ -149,19 +149,16 @@ function setupMobileMenu() {
   });
 }
 
-// Tries the live API first (so admin edits show up for every visitor).
-// If that fails — API not deployed yet, static-only preview, network hiccup —
-// falls back to the static JSON file shipped alongside the page, so content
-// is never duplicated (and never drifts) between JS and content/*.json.
-async function loadContent(endpoint, localJsonPath) {
-  try {
-    const res = await fetch(endpoint, { cache: "no-store" });
-    if (!res.ok) throw new Error("bad response");
-    return await res.json();
-  } catch {
-    const res = await fetch(localJsonPath, { cache: "no-store" });
-    return await res.json();
-  }
+// The server already read these documents to render the page and ships them in
+// <script id="page-docs"> (functions/_lib/seo.js), so use that copy first; only
+// documents the page didn't ship are fetched live from the API.
+let pageDocs;
+async function loadContent(endpoint) {
+  pageDocs ??= JSON.parse(document.getElementById("page-docs")?.textContent || "{}");
+  if (pageDocs[endpoint]) return pageDocs[endpoint];
+  const res = await fetch(endpoint, { cache: "no-store" });
+  if (!res.ok) throw new Error(`${endpoint}: ${res.status}`);
+  return res.json();
 }
 
 // ---------- Language toggle ----------

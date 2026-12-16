@@ -30,7 +30,12 @@
     "/TODO.md",
     "/HANDOFF.md",
     "/CHANGELOG.md",
-    "/.env.example"
+    "/TESTING.md",
+    "/.env.example",
+    "/.gitignore",
+    "/.assetsignore",
+    "/.claude/*",
+    "/wrangler.toml"
   ],
   "exclude": []
 }

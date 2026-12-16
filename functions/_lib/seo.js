@@ -483,6 +483,10 @@ export async function renderPage(context, route) {
     `<style>#seo-snapshot{position:absolute!important;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>`,
   ].join("\n");
 
+  // 키는 브라우저가 부르는 API 주소 (home-content 만 /api/content). 브랜드 문서는 모든 페이지의 브랜드 메뉴가 쓴다
+  const inlineDocs = Object.fromEntries(
+    [...new Set([...pdef.docs, "brands-content"])].map((k) => [k === "home-content" ? "/api/content" : "/api/" + k, docs[k].data])
+  );
   const seoState = { lang, page: pageKey, ...(route.kind === "product" ? { product: prod.id } : {}), ...(route.kind === "brand" ? { brand: brand.id } : {}) };
   const needsBase = !(route.kind === "page" && lang === "ko"); // /en/…, /products/…, /brands/… 는 상대 경로가 깨지므로 기준 주소를 루트로 고정
   const snapshot = snapshotFor(route.kind === "page" ? { ...route } : route, docs, lang);
@@ -494,6 +498,8 @@ export async function renderPage(context, route) {
       element: (e) => {
         if (needsBase) e.prepend(`<base href="/" />`, { html: true });
         e.append(`<script>window.__SEO__=${JSON.stringify(seoState).replace(/</g, "\\u003c")};</script>\n${headExtra}`, { html: true });
+        // 이미 읽은 문서를 페이지에 실어 보낸다 — 브라우저가 같은 문서를 /api 로 다시 받지 않게 (js/common.js loadContent)
+        e.append(`<script type="application/json" id="page-docs">${JSON.stringify(inlineDocs).replace(/</g, "\\u003c")}</script>`, { html: true });
       },
     })
     .on("title", { element: (e) => e.setInnerContent(title) })

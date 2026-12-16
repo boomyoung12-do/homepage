@@ -19,5 +19,6 @@ git 자격 증명 관리자 토큰이 만료돼 있으면 gh 인증으로 푸시
 `git -c credential.helper= -c "credential.helper=!gh auth git-credential" push`
 
 ## 문서
-README, PRD, ARCHITECTURE, DESIGN, SCHEMA, API, ENV, RUNBOOK, SECURITY, DECISIONS, TODO, HANDOFF, CHANGELOG.
+README, PRD, ARCHITECTURE, DESIGN, SCHEMA, API, ENV, RUNBOOK, SECURITY, TESTING, DECISIONS, TODO, HANDOFF, CHANGELOG.
+푸시 전에 `node --test`를 돌린다(TESTING.md). 새 `.md` 문서를 만들면 `_routes.json` include에도 넣어야 사이트에 공개되지 않는다.
 작업을 마치면 TODO.md, CHANGELOG.md, HANDOFF.md를 갱신한다.

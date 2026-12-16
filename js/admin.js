@@ -1131,8 +1131,8 @@ async function renderSecuritySection(panel) {
   pwSubmit.addEventListener("click", async () => {
     pwStatus.textContent = "";
     pwStatus.className = "editor-status";
-    if (nextInput.value.length < 4) {
-      pwStatus.textContent = "새 비밀번호는 4자 이상이어야 합니다.";
+    if (nextInput.value.length < 10) {
+      pwStatus.textContent = "새 비밀번호는 10자 이상이어야 합니다.";
       pwStatus.className = "editor-status error";
       return;
     }
@@ -1352,7 +1352,7 @@ function setupLogin() {
         body: JSON.stringify({ password }),
       });
       if (!res.ok) {
-        errorEl.textContent = "비밀번호가 올바르지 않습니다.";
+        errorEl.textContent = res.status === 429 ? "로그인 실패가 많아 15분 동안 막혔습니다. 잠시 후 다시 시도해주세요." : "비밀번호가 올바르지 않습니다.";
         errorEl.hidden = false;
         return;
       }
