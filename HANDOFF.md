@@ -2,7 +2,9 @@
 
 ## 현재 상태 (2026-12-16)
 - 2026-12-16부터 작업 환경을 맥북으로 옮김: 저장소는 `~/boomyoung/homepage`, wrangler는 전역 설치(`wrangler pages dev .`로 로컬 실행).
-- 윈도우 PC의 `data/`(git 제외 원본 자료)는 아직 맥북으로 옮기지 않았다.
+- 2026-12-16 신규 제품 33개(`content/seed-add2.json`, 묶음 `2026-12-add2`) 추가. 운영 문서 기준 913 → 946개.
+- 이번 엑셀은 유통기한 열이 없어 열 위치가 예전과 다르다(O 원료, P 특징, Q 판매링크). 엑셀마다 머리말 행을 먼저 확인할 것.
+- 윈도우 PC의 예전 `data/`(이전 원본 자료)는 아직 맥북으로 옮기지 않았다. 지금 맥북 `data/`에는 2026-12-16 압축만 있다.
 - 운영 사이트 boomyoung.com 정상 운영. 카탈로그·스토어 제품 916개(기존 565 + 신규 351).
 - 신규 제품은 `content/seed-add1.json` 묶음으로 들어가 있고, `functions/_lib/seed.js`가 읽을 때 합친다(`seedBatches`).
 - 신규 제품 이미지: `assets/products/xl/<바코드>.webp`, 상세 `assets/products/xl/d/<바코드>[_N].webp`.
