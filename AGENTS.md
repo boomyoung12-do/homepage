@@ -7,7 +7,7 @@
 
 ## 꼭 지킬 것
 - 사용자와는 한국어로만 대화한다. 사용자 호칭은 Y♥ANA.
-- 운영본은 이 폴더(`C:\coding\boomyung-homepage`) 하나다. 예전 시안(siteF, bmtest6 등)에는 배포하지 않는다.
+- 작업은 맥북에서만 한다(2026-12-16부터). 운영본은 이 폴더(`~/boomyoung/homepage`) 하나다. 예전 시안(siteF, bmtest6 등)에는 배포하지 않는다.
 - 메일은 카페24에 있으므로 카페24 호스팅은 해지하지 않는다.
 - 비밀번호·키는 사용자가 직접 입력한다. 문서에 실제 값을 적지 않는다.
 - 어드민이 저장한 D1 문서가 `content/*.json`보다 우선한다. 제품을 대량으로 넣을 때는 D1에 직접 쓰지 말고 `content/seed-*.json` + `functions/_lib/seed.js` 방식을 쓴다(RUNBOOK.md).
