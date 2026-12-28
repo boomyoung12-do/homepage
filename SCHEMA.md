@@ -6,7 +6,7 @@
 ## 카탈로그 문서 (`catalog-content`)
 ```
 { categories: [{id,label,labelEn}], brands: [{id,label,labelEn}], products: [...],
-  seedVersion: "2026-10-xl5", seedBatches: ["2026-12-add1", "2026-12-add2", "2026-12-add3"] }
+  seedVersion: "2026-10-xl5", seedBatches: ["2026-12-add1", "2026-12-add2", "2026-12-add3", "2026-12-add4"] }
 ```
 제품:
 ```
@@ -24,3 +24,4 @@ origin, originEn, buyLink, b2bLink, itemNo, price, salePrice, storeBadge
 - `content/seed-add1.json`: 2026-12 추가분(id, categories, brandChips, importedBrands, products)
 - `content/seed-add2.json`: 2026-12-16 추가분(벨버드 30, 하우펫 3)
 - `content/seed-add3.json`: 2026-12-28 추가분 171개(부명2팀 엑셀, `image: ""` — 이미지는 어드민에서 넣는다)
+- `content/seed-add4.json`: 2026-12-28 다시 올린 베라스 3개(이미지는 기존 파일 사용)

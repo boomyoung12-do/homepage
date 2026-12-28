@@ -15,15 +15,15 @@ const { applySeed } = await import("../functions/_lib/seed.js");
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), "utf8"));
 const catalog = read("../content/catalog.json");
 const brands = read("../content/brands.json");
-const add1 = read("../content/seed-add1.json");
-const add2 = read("../content/seed-add2.json");
-const add3 = read("../content/seed-add3.json");
+const batches = [1, 2, 3, 4].map((n) => read(`../content/seed-add${n}.json`));
+const first = batches[0];
+const last = batches.at(-1);
 const ids = (doc) => doc.products.map((p) => p.id);
 
 test("처음 문서에 모든 묶음이 중복 없이 들어간다", () => {
   const out = applySeed("catalog-content", catalog);
   assert.equal(new Set(ids(out)).size, out.products.length);
-  for (const p of [...add1.products, ...add2.products, ...add3.products]) assert.ok(ids(out).includes(p.id), p.id);
+  for (const p of batches.flatMap((b) => b.products)) assert.ok(ids(out).includes(p.id), p.id);
 });
 
 test("다시 적용해도 그대로다", () => {
@@ -35,21 +35,21 @@ test("다시 적용해도 그대로다", () => {
 
 test("어드민이 지운 제품은 되살아나지 않는다", () => {
   const saved = applySeed("catalog-content", catalog);
-  const gone = add3.products[0].id;
+  const gone = last.products[0].id;
   const edited = { ...saved, products: saved.products.filter((p) => p.id !== gone) };
   assert.ok(!ids(applySeed("catalog-content", edited)).includes(gone));
 });
 
 test("예전에 저장된 문서에는 새 묶음만 더한다", () => {
   const saved = applySeed("catalog-content", catalog);
-  const gone = add1.products[0].id;
+  const gone = first.products[0].id;
   const old = {
     ...saved,
-    seedBatches: [add1.id, add2.id],
-    products: saved.products.filter((p) => p.id !== gone && !add3.products.some((q) => q.id === p.id)),
+    seedBatches: batches.slice(0, -1).map((b) => b.id),
+    products: saved.products.filter((p) => p.id !== gone && !last.products.some((q) => q.id === p.id)),
   };
   const out = applySeed("catalog-content", old);
-  assert.ok(!ids(out).includes(gone), "add1에서 지운 제품이 살아났다");
-  assert.equal(out.products.length, old.products.length + add3.products.length);
-  assert.deepEqual(out.seedBatches, [add1.id, add2.id, add3.id]);
+  assert.ok(!ids(out).includes(gone), "첫 묶음에서 지운 제품이 살아났다");
+  assert.equal(out.products.length, old.products.length + last.products.length);
+  assert.deepEqual(out.seedBatches, batches.map((b) => b.id));
 });

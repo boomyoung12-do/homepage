@@ -17,6 +17,7 @@
 ## 푸시
 git 자격 증명 관리자 토큰이 만료돼 있으면 gh 인증으로 푸시한다:
 `git -c credential.helper= -c "credential.helper=!gh auth git-credential" push`
+gh 기본 계정이 `yoana78`이 아니면(`gh auth status`) 403이 난다. 이때는 앞에 `GH_TOKEN=$(gh auth token --user yoana78)`를 붙인다.
 
 ## 문서
 README, PRD, ARCHITECTURE, DESIGN, SCHEMA, API, ENV, RUNBOOK, SECURITY, TESTING, DECISIONS, TODO, HANDOFF, CHANGELOG.
