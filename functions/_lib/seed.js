@@ -13,8 +13,9 @@
 import seed from "../../content/seed-xl.json";
 import add1 from "../../content/seed-add1.json";
 import add2 from "../../content/seed-add2.json";
+import add3 from "../../content/seed-add3.json";
 
-const BATCHES = [add1, add2];
+const BATCHES = [add1, add2, add3];
 const pendingBatches = (doc) => BATCHES.filter((b) => !(doc.seedBatches || []).includes(b.id));
 const addMissing = (list, items, key = "id") => [...list, ...items.filter((x) => !list.some((y) => y[key] === x[key]))];
 

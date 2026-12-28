@@ -541,7 +541,7 @@ function card(p) {
   const price = priceOf(p);
   const c = el("article", { class: "store-card" + (soldOut(p) ? " is-soldout" : ""), tabindex: "0" }, [
     el("div", { class: "store-card-media" }, [
-      el("img", { class: "main", src: p.image, alt: name, loading: "lazy" }),
+      el("img", { class: "main", src: p.image || NO_IMAGE, alt: name, loading: "lazy" }),
       el("div", { class: "store-badges" }, badgeEls(p, price)),
       heartBtn(p, "store-heart"),
       el("div", { class: "store-card-actions" }, [
@@ -611,7 +611,7 @@ function renderRecent() {
   sec.hidden = !list.length;
   list.forEach((p) => {
     const b = el("button", { type: "button", class: "store-recent-item" }, [
-      el("img", { src: p.image, alt: "", loading: "lazy" }),
+      el("img", { src: p.image || NO_IMAGE, alt: "", loading: "lazy" }),
       el("span", { text: nameOf(p) }),
     ]);
     b.addEventListener("click", () => openQuickView(p));
@@ -643,7 +643,7 @@ function openQuickView(p) {
 
   const name = nameOf(p);
   const images = [p.image, ...(p.detailImages || [])].filter(Boolean);
-  const mainImg = el("img", { src: images[0], alt: name });
+  const mainImg = el("img", { src: images[0] || NO_IMAGE, alt: name });
   const thumbs = el("div", { class: "qv-thumbs" }, images.slice(0, 6).map((src, i) => {
     const b = el("button", { type: "button", class: i === 0 ? "active" : "" }, [el("img", { src, alt: "", loading: "lazy" })]);
     b.addEventListener("click", () => {

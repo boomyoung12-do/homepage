@@ -829,8 +829,8 @@ function buildProductFields(prefill, allBrands, categories) {
     text: (p.features || []).join("\n"),
   });
   const ingredients = el("textarea", { rows: 3, placeholder: "사용된 상세 원료와 성분 정보를 작성해주세요.", text: p.ingredients || "" });
-  const shelfLife = el("input", { type: "text", value: p.shelfLife || "제조일로부터 18개월까지" });
-  const origin = el("input", { type: "text", value: p.origin || "대한민국" });
+  const shelfLife = el("input", { type: "text", value: p.shelfLife ?? "제조일로부터 18개월까지" });
+  const origin = el("input", { type: "text", value: p.origin ?? "대한민국" });
 
   const CATEGORIES_WITH_NUTRITION = ["사료", "간식"];
   const nut = p.nutrition || {};
@@ -923,9 +923,10 @@ function buildProductFields(prefill, allBrands, categories) {
 
       const category = categorySelect.value;
       function buildNutrition() {
-        const values = { protein: protein.value.trim(), fat: fat.value.trim(), fiber: fiber.value.trim(), moisture: moisture.value.trim() };
+        // 입력 칸이 없는 회분·칼슘·인은 기존 값을 그대로 둔다
+        const values = { ...nut, protein: protein.value.trim(), fat: fat.value.trim(), fiber: fiber.value.trim(), moisture: moisture.value.trim() };
         if (!CATEGORIES_WITH_NUTRITION.includes(category)) return null;
-        if (!values.protein && !values.fat && !values.fiber && !values.moisture) return null;
+        if (!Object.values(values).some(Boolean)) return null;
         return values;
       }
 

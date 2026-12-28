@@ -5,6 +5,9 @@ if (location.hash === "#/admin") {
   location.replace("admin.html");
 }
 
+// 대표 이미지가 아직 없는 제품(어드민에서 나중에 넣는다)에 대신 보여준다
+const NO_IMAGE = "assets/products/no-image.svg";
+
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {

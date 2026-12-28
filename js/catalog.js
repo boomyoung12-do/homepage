@@ -164,7 +164,7 @@ function renderGrid() {
   filtered.forEach((p) => {
     const name = lang === "en" ? p.nameEn : p.nameKo;
     const card = el("div", { class: "product-card", "data-reveal": "" }, [
-      el("div", { class: "thumb" }, [el("img", { src: p.image, alt: name, loading: "lazy" })]),
+      el("div", { class: "thumb" }, [el("img", { src: p.image || NO_IMAGE, alt: name, loading: "lazy" })]),
       el("div", { class: "info" }, [
         el("div", { class: "brand-tag", text: brandLabels[p.brandId] || p.brandId }),
         el("h4", { text: name }),
@@ -251,7 +251,7 @@ function openModal(p) {
 
   sheet.appendChild(
     el("div", { class: "product-detail" }, [
-      el("div", { class: "pd-media" }, [el("img", { src: p.image, alt: name })]),
+      el("div", { class: "pd-media" }, [el("img", { src: p.image || NO_IMAGE, alt: name })]),
       el("div", { class: "pd-body" }, [
         el("div", { class: "brand-tag", text: brandLabels[p.brandId] || p.brandId }),
         nameEl,
